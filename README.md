@@ -48,3 +48,6 @@ Exit code 1 stops the pipeline. A plan contains names and settings of your compa
 
 ## Where it comes from
 A lab from my course [AI-Assisted Platform Engineering for Terraform & K8s](https://www.udemy.com/course/ai-assisted-platform-engineering-for-terraform-k8s/). An AI assistant wrote the example Terraform, and the lab is about checking it. The scripts were also written with AI help (Claude). All company names and account numbers are made up.
+
+## License
+[MIT](LICENSE): you may use and change this code, also at work.
