@@ -1,0 +1,571 @@
+{
+ "values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "data.aws_iam_policy_document.app_s3",
+     "mode": "data",
+     "type": "aws_iam_policy_document",
+     "name": "app_s3",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "id": "2785045924",
+      "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:PutObject\",\n        \"s3:GetObject\"\n      ],\n      \"Resource\": \"arn:aws:s3:::nimbuskart-photos/reviews/*\"\n    }\n  ]\n}",
+      "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:PutObject\",\"s3:GetObject\"],\"Resource\":\"arn:aws:s3:::nimbuskart-photos/reviews/*\"}]}",
+      "override_json": null,
+      "override_policy_documents": null,
+      "policy_id": null,
+      "source_json": null,
+      "source_policy_documents": null,
+      "statement": [
+       {
+        "actions": [
+         "s3:GetObject",
+         "s3:PutObject"
+        ],
+        "condition": [],
+        "effect": "Allow",
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [],
+        "resources": [
+         "arn:aws:s3:::nimbuskart-photos/reviews/*"
+        ],
+        "sid": ""
+       }
+      ],
+      "version": "2012-10-17"
+     },
+     "sensitive_values": {
+      "statement": [
+       {
+        "actions": [
+         false,
+         false
+        ],
+        "condition": [],
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [],
+        "resources": [
+         false
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "address": "data.aws_iam_policy_document.bucket_tls_only",
+     "mode": "data",
+     "type": "aws_iam_policy_document",
+     "name": "bucket_tls_only",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "id": "3324651664",
+      "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyInsecureTransport\",\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::nimbuskart-photos/*\",\n        \"arn:aws:s3:::nimbuskart-photos\"\n      ],\n      \"Principal\": \"*\",\n      \"Condition\": {\n        \"Bool\": {\n          \"aws:SecureTransport\": \"false\"\n        }\n      }\n    }\n  ]\n}",
+      "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::nimbuskart-photos/*\",\"arn:aws:s3:::nimbuskart-photos\"],\"Principal\":\"*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}",
+      "override_json": null,
+      "override_policy_documents": null,
+      "policy_id": null,
+      "source_json": null,
+      "source_policy_documents": null,
+      "statement": [
+       {
+        "actions": [
+         "s3:*"
+        ],
+        "condition": [
+         {
+          "test": "Bool",
+          "values": [
+           "false"
+          ],
+          "variable": "aws:SecureTransport"
+         }
+        ],
+        "effect": "Deny",
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [
+         {
+          "identifiers": [
+           "*"
+          ],
+          "type": "*"
+         }
+        ],
+        "resources": [
+         "arn:aws:s3:::nimbuskart-photos",
+         "arn:aws:s3:::nimbuskart-photos/*"
+        ],
+        "sid": "DenyInsecureTransport"
+       }
+      ],
+      "version": "2012-10-17"
+     },
+     "sensitive_values": {
+      "statement": [
+       {
+        "actions": [
+         false
+        ],
+        "condition": [
+         {
+          "values": [
+           false
+          ]
+         }
+        ],
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [
+         {
+          "identifiers": [
+           false
+          ]
+         }
+        ],
+        "resources": [
+         false,
+         false
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "address": "data.aws_iam_policy_document.ec2_assume",
+     "mode": "data",
+     "type": "aws_iam_policy_document",
+     "name": "ec2_assume",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "id": "2851119427",
+      "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"ec2.amazonaws.com\"\n      }\n    }\n  ]\n}",
+      "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRole\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}]}",
+      "override_json": null,
+      "override_policy_documents": null,
+      "policy_id": null,
+      "source_json": null,
+      "source_policy_documents": null,
+      "statement": [
+       {
+        "actions": [
+         "sts:AssumeRole"
+        ],
+        "condition": [],
+        "effect": "Allow",
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [
+         {
+          "identifiers": [
+           "ec2.amazonaws.com"
+          ],
+          "type": "Service"
+         }
+        ],
+        "resources": [],
+        "sid": ""
+       }
+      ],
+      "version": "2012-10-17"
+     },
+     "sensitive_values": {
+      "statement": [
+       {
+        "actions": [
+         false
+        ],
+        "condition": [],
+        "not_actions": [],
+        "not_principals": [],
+        "not_resources": [],
+        "principals": [
+         {
+          "identifiers": [
+           false
+          ]
+         }
+        ],
+        "resources": []
+       }
+      ]
+     }
+    },
+    {
+     "address": "aws_iam_instance_profile.app",
+     "mode": "managed",
+     "type": "aws_iam_instance_profile",
+     "name": "app",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "arn": "lb787zid",
+      "create_date": "xuqu5kph",
+      "id": "rkopr2if",
+      "name": "shop-photos-app",
+      "name_prefix": "cmewkz8j",
+      "path": null,
+      "role": "shop-photos-app",
+      "tags": null,
+      "tags_all": {},
+      "unique_id": "qdsmlb39"
+     },
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "depends_on": [
+      "aws_iam_role.app",
+      "data.aws_iam_policy_document.ec2_assume"
+     ]
+    },
+    {
+     "address": "aws_iam_role.app",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "app",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "arn": "arn:aws:iam::111122223333:role/shop-photos-app",
+      "assume_role_policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"ec2.amazonaws.com\"\n      }\n    }\n  ]\n}",
+      "create_date": "eo6cr711",
+      "description": null,
+      "force_detach_policies": null,
+      "id": "shop-photos-app",
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "max_session_duration": null,
+      "name": "shop-photos-app",
+      "name_prefix": "1n9jpqqu",
+      "path": null,
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {},
+      "unique_id": "8bux6br0"
+     },
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "depends_on": [
+      "data.aws_iam_policy_document.ec2_assume"
+     ]
+    },
+    {
+     "address": "aws_iam_role.today_only",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "today_only",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "arn": "arn:aws:iam::111122223333:role/shop-photos-robot",
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com\"}}],\"Version\":\"2012-10-17\"}",
+      "create_date": "c9tmfqit",
+      "description": null,
+      "force_detach_policies": null,
+      "id": "shop-photos-robot",
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "max_session_duration": null,
+      "name": "shop-photos-robot",
+      "name_prefix": "cgkpnd41",
+      "path": null,
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {},
+      "unique_id": "as8xwwes"
+     },
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.app_s3",
+     "mode": "managed",
+     "type": "aws_iam_role_policy",
+     "name": "app_s3",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "id": "e5xp6mbc",
+      "name": "photo-objects",
+      "name_prefix": "1apms34j",
+      "policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:PutObject\",\n        \"s3:GetObject\"\n      ],\n      \"Resource\": \"arn:aws:s3:::nimbuskart-photos/reviews/*\"\n    }\n  ]\n}",
+      "role": "shop-photos-app"
+     },
+     "sensitive_values": {},
+     "depends_on": [
+      "aws_iam_role.app",
+      "aws_s3_bucket.photos",
+      "data.aws_iam_policy_document.app_s3",
+      "data.aws_iam_policy_document.ec2_assume"
+     ]
+    },
+    {
+     "address": "aws_s3_bucket.photos",
+     "mode": "managed",
+     "type": "aws_s3_bucket",
+     "name": "photos",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "acceleration_status": "vn9qe1zw",
+      "acl": "g4szuje6",
+      "arn": "arn:aws:s3:::nimbuskart-photos",
+      "bucket": "nimbuskart-photos",
+      "bucket_domain_name": "z2kwbays",
+      "bucket_namespace": "xzsa8jhg",
+      "bucket_prefix": "xtr2elw3",
+      "bucket_region": "4s7mqqgb",
+      "bucket_regional_domain_name": "0cgwhf1a",
+      "cors_rule": [],
+      "force_destroy": null,
+      "grant": [],
+      "hosted_zone_id": "88ec9cgu",
+      "id": "nimbuskart-photos",
+      "lifecycle_rule": [],
+      "logging": [],
+      "object_lock_configuration": [],
+      "object_lock_enabled": false,
+      "policy": "q3p0ppd5",
+      "region": "q6x85yx9",
+      "replication_configuration": [],
+      "request_payer": "7i4ppx77",
+      "server_side_encryption_configuration": [],
+      "tags": null,
+      "tags_all": {},
+      "timeouts": null,
+      "versioning": [],
+      "website": [],
+      "website_domain": "m92opwac",
+      "website_endpoint": "onfc967k"
+     },
+     "sensitive_values": {
+      "cors_rule": [],
+      "grant": [],
+      "lifecycle_rule": [],
+      "logging": [],
+      "object_lock_configuration": [],
+      "replication_configuration": [],
+      "server_side_encryption_configuration": [],
+      "tags_all": {},
+      "versioning": [],
+      "website": []
+     }
+    },
+    {
+     "address": "aws_s3_bucket_ownership_controls.photos",
+     "mode": "managed",
+     "type": "aws_s3_bucket_ownership_controls",
+     "name": "photos",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "bucket": "nimbuskart-photos",
+      "id": "jolu6yhg",
+      "region": "ndxegul7",
+      "rule": [
+       {
+        "object_ownership": "BucketOwnerEnforced"
+       }
+      ]
+     },
+     "sensitive_values": {
+      "rule": [
+       {}
+      ]
+     },
+     "depends_on": [
+      "aws_s3_bucket.photos"
+     ]
+    },
+    {
+     "address": "aws_s3_bucket_policy.photos",
+     "mode": "managed",
+     "type": "aws_s3_bucket_policy",
+     "name": "photos",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "bucket": "nimbuskart-photos",
+      "id": "80bb4k1i",
+      "policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyInsecureTransport\",\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::nimbuskart-photos/*\",\n        \"arn:aws:s3:::nimbuskart-photos\"\n      ],\n      \"Principal\": \"*\",\n      \"Condition\": {\n        \"Bool\": {\n          \"aws:SecureTransport\": \"false\"\n        }\n      }\n    }\n  ]\n}",
+      "region": "s71vjtp7"
+     },
+     "sensitive_values": {},
+     "depends_on": [
+      "aws_s3_bucket.photos",
+      "aws_s3_bucket_public_access_block.photos",
+      "data.aws_iam_policy_document.bucket_tls_only"
+     ]
+    },
+    {
+     "address": "aws_s3_bucket_public_access_block.photos",
+     "mode": "managed",
+     "type": "aws_s3_bucket_public_access_block",
+     "name": "photos",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "bucket": "nimbuskart-photos",
+      "id": "3dmwlyrr",
+      "ignore_public_acls": true,
+      "region": "3akyk49t",
+      "restrict_public_buckets": true,
+      "skip_destroy": null
+     },
+     "sensitive_values": {},
+     "depends_on": [
+      "aws_s3_bucket.photos"
+     ]
+    },
+    {
+     "address": "aws_s3_bucket_server_side_encryption_configuration.photos",
+     "mode": "managed",
+     "type": "aws_s3_bucket_server_side_encryption_configuration",
+     "name": "photos",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "bucket": "nimbuskart-photos",
+      "expected_bucket_owner": null,
+      "id": "uwk2q3ai",
+      "region": "cr8vpw1x",
+      "rule": [
+       {
+        "apply_server_side_encryption_by_default": [
+         {
+          "kms_master_key_id": "peh303va",
+          "sse_algorithm": "AES256"
+         }
+        ],
+        "blocked_encryption_types": [],
+        "bucket_key_enabled": false
+       }
+      ]
+     },
+     "sensitive_values": {
+      "rule": [
+       {
+        "apply_server_side_encryption_by_default": [
+         {}
+        ],
+        "blocked_encryption_types": []
+       }
+      ]
+     },
+     "depends_on": [
+      "aws_s3_bucket.photos"
+     ]
+    },
+    {
+     "address": "aws_security_group.app",
+     "mode": "managed",
+     "type": "aws_security_group",
+     "name": "app",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "values": {
+      "arn": "koas77r8",
+      "description": "Photo app on port 8080",
+      "egress": [],
+      "id": "24ykh8uh",
+      "ingress": [],
+      "name": "shop-photos-app",
+      "name_prefix": "25okx3dx",
+      "owner_id": "jrntw58f",
+      "region": "x2if53qe",
+      "revoke_rules_on_delete": null,
+      "tags": null,
+      "tags_all": {},
+      "timeouts": null,
+      "vpc_id": "vpc-0practice"
+     },
+     "sensitive_values": {
+      "egress": [],
+      "ingress": [],
+      "tags_all": {}
+     }
+    },
+    {
+     "address": "aws_vpc_security_group_egress_rule.https",
+     "mode": "managed",
+     "type": "aws_vpc_security_group_egress_rule",
+     "name": "https",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "arn": "1m260z0j",
+      "cidr_ipv4": "0.0.0.0/0",
+      "cidr_ipv6": null,
+      "description": null,
+      "from_port": 443,
+      "id": "agm80jsa",
+      "ip_protocol": "tcp",
+      "prefix_list_id": null,
+      "referenced_security_group_id": null,
+      "region": "mx6mjymp",
+      "security_group_id": "24ykh8uh",
+      "security_group_rule_id": "nvqgaq6u",
+      "tags": null,
+      "tags_all": {},
+      "to_port": 443
+     },
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "depends_on": [
+      "aws_security_group.app"
+     ]
+    },
+    {
+     "address": "aws_vpc_security_group_ingress_rule.app",
+     "mode": "managed",
+     "type": "aws_vpc_security_group_ingress_rule",
+     "name": "app",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "arn": "k9ewciey",
+      "cidr_ipv4": null,
+      "cidr_ipv6": null,
+      "description": null,
+      "from_port": 8080,
+      "id": "rktudxga",
+      "ip_protocol": "tcp",
+      "prefix_list_id": null,
+      "referenced_security_group_id": "sg-0practice",
+      "region": "5enea07q",
+      "security_group_id": "24ykh8uh",
+      "security_group_rule_id": "fqt0eo1h",
+      "tags": null,
+      "tags_all": {},
+      "to_port": 8080
+     },
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "depends_on": [
+      "aws_security_group.app"
+     ]
+    }
+   ]
+  }
+ }
+}
